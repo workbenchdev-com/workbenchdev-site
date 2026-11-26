@@ -101,6 +101,7 @@
   var PROJ = [
     { s: 'Açougue gourmet · Passo Fundo', t: 'Machado Casa de Carnes', d: 'Cortes, preços do dia e encomenda pelo WhatsApp', u: 'https://machado-casa-de-carnes.vercel.app', k: 'site', a: '#ffb37d', b: '#f3ff7d', v: 'Sites' },
     { s: 'Açougue · Passo Fundo', t: 'Boutique da Carne', d: 'Kits de churrasco, calculadora e encomenda pelo WhatsApp', u: 'https://boutique-da-carne.vercel.app', k: 'site', a: '#74f787', b: '#ffb37d', v: 'Sites' },
+    { s: 'Pet shop e agropecuária · Passo Fundo', t: 'Certagro Pet Shop', d: 'Serviços, veterinária e tele-entrega pelo WhatsApp', u: 'https://certagro.vercel.app', k: 'site', a: '#7dd3ff', b: '#74f787', v: 'Sites' },
     { s: 'Restaurante', t: 'Reservas online e cardápio', k: 'landing', a: '#74f787', b: '#f3ff7d', v: 'Landing pages' },
     { s: 'Clínica', t: 'Site com agendamento de consultas', k: 'site', a: '#7dd3ff', b: '#74f787', v: 'Sites' },
     { s: 'Loja de roupas', t: 'Vitrine com pedido pelo WhatsApp', k: 'site', a: '#ffb37d', b: '#f3ff7d', v: 'Sites' },
