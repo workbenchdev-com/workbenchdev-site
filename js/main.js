@@ -119,8 +119,9 @@
   rail.innerHTML = PROJ.map(function (p) {
     var st = ' style="--a:' + p.a + ';--b:' + p.b + '"';
     if (!p.u) return '<article class="card"' + st + '><div class="viz"><div class="win">' + VIZ[p.k] + '</div></div><div class="cinfo"><small>' + p.s + '</small><h3>' + p.t + '</h3><span class="svc">' + p.v + '</span><span class="svc dim">Conceito</span></div></article>';
-    var win = VIZ[p.k].replace('<div class="wbar"><i></i><i></i><i></i></div>', '<div class="wbar"><i></i><i></i><i></i><span class="wurl">' + p.u.replace('https://', '') + '</span></div>');
-    return '<a class="card real" href="' + p.u + '" target="_blank" rel="noopener" draggable="false" aria-label="' + p.t + ' (abre o site em nova aba)"' + st + '><div class="viz"><span class="live">No ar</span><div class="win">' + win + '</div></div><div class="cinfo"><small>' + p.s + '</small><h3>' + p.t + '</h3><p>' + p.d + '</p><span class="svc">' + p.v + '</span><span class="svc go">Ver site <svg class="ic" aria-hidden="true"><use href="#ar"/></svg></span></div></a>';
+    var host = p.u.replace('https://', '');
+    var win = '<div class="wbar"><i></i><i></i><i></i><span class="wurl">' + host + '</span><span class="live">No ar</span></div><div class="shot"><img src="img/projetos/' + host.split('.')[0] + '.webp" alt="Página inicial do site ' + p.t + '" width="1280" height="1600" loading="lazy" decoding="async" draggable="false"></div>';
+    return '<a class="card real" href="' + p.u + '" target="_blank" rel="noopener" draggable="false" aria-label="' + p.t + ' (abre o site em nova aba)"' + st + '><div class="viz"><div class="win wshot">' + win + '</div></div><div class="cinfo"><small>' + p.s + '</small><h3>' + p.t + '</h3><p>' + p.d + '</p><span class="svc">' + p.v + '</span><span class="svc go">Ver site <svg class="ic" aria-hidden="true"><use href="#ar"/></svg></span></div></a>';
   }).join('');
   var railBar = $('#railBar');
   function railProg() { var m = rail.scrollWidth - rail.clientWidth; railBar.style.transform = 'scaleX(' + (0.15 + 0.85 * (m > 0 ? rail.scrollLeft / m : 0)) + ')'; }
