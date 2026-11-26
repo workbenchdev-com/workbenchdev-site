@@ -99,6 +99,8 @@
 
   /* ---------- Exemplos de projetos ---------- */
   var PROJ = [
+    { s: 'Açougue gourmet · Passo Fundo', t: 'Machado Casa de Carnes', d: 'Cortes, preços do dia e encomenda pelo WhatsApp', u: 'https://machado-casa-de-carnes.vercel.app', k: 'site', a: '#ffb37d', b: '#f3ff7d', v: 'Sites' },
+    { s: 'Açougue · Passo Fundo', t: 'Boutique da Carne', d: 'Kits de churrasco, calculadora e encomenda pelo WhatsApp', u: 'https://boutique-da-carne.vercel.app', k: 'site', a: '#74f787', b: '#ffb37d', v: 'Sites' },
     { s: 'Restaurante', t: 'Reservas online e cardápio', k: 'landing', a: '#74f787', b: '#f3ff7d', v: 'Landing pages' },
     { s: 'Clínica', t: 'Site com agendamento de consultas', k: 'site', a: '#7dd3ff', b: '#74f787', v: 'Sites' },
     { s: 'Loja de roupas', t: 'Vitrine com pedido pelo WhatsApp', k: 'site', a: '#ffb37d', b: '#f3ff7d', v: 'Sites' },
@@ -114,7 +116,10 @@
   };
   var rail = $('#rail');
   rail.innerHTML = PROJ.map(function (p) {
-    return '<article class="card" style="--a:' + p.a + ';--b:' + p.b + '"><div class="viz"><div class="win">' + VIZ[p.k] + '</div></div><div class="cinfo"><small>' + p.s + '</small><h3>' + p.t + '</h3><span class="svc">' + p.v + '</span></div></article>';
+    var st = ' style="--a:' + p.a + ';--b:' + p.b + '"';
+    if (!p.u) return '<article class="card"' + st + '><div class="viz"><div class="win">' + VIZ[p.k] + '</div></div><div class="cinfo"><small>' + p.s + '</small><h3>' + p.t + '</h3><span class="svc">' + p.v + '</span><span class="svc dim">Conceito</span></div></article>';
+    var win = VIZ[p.k].replace('<div class="wbar"><i></i><i></i><i></i></div>', '<div class="wbar"><i></i><i></i><i></i><span class="wurl">' + p.u.replace('https://', '') + '</span></div>');
+    return '<a class="card real" href="' + p.u + '" target="_blank" rel="noopener" draggable="false" aria-label="' + p.t + ' (abre o site em nova aba)"' + st + '><div class="viz"><span class="live">No ar</span><div class="win">' + win + '</div></div><div class="cinfo"><small>' + p.s + '</small><h3>' + p.t + '</h3><p>' + p.d + '</p><span class="svc">' + p.v + '</span><span class="svc go">Ver site <svg class="ic" aria-hidden="true"><use href="#ar"/></svg></span></div></a>';
   }).join('');
   var railBar = $('#railBar');
   function railProg() { var m = rail.scrollWidth - rail.clientWidth; railBar.style.transform = 'scaleX(' + (0.15 + 0.85 * (m > 0 ? rail.scrollLeft / m : 0)) + ')'; }
@@ -131,6 +136,7 @@
       if (moved > 4) { rail.classList.add('drag'); rail.scrollLeft = sl - dx; }
     });
     window.addEventListener('pointerup', function () { if (!down) return; down = false; rail.classList.remove('drag'); });
+    rail.addEventListener('click', function (e) { if (moved > 4) { e.preventDefault(); moved = 0; } }, true);
   })();
 
   /* ---------- Perguntas ---------- */
