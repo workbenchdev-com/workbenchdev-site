@@ -301,3 +301,24 @@ footer { border-top: 1px solid var(--line); overflow: hidden; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
 }
+
+/* ---------- Projetos por segmento ---------- */
+.ctiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+.ctile { display: block; color: inherit; text-decoration: none; border: 1px solid var(--line); border-radius: 26px; overflow: hidden; background: #050505; transition: border-color .4s, transform .6s var(--ease2); }
+.ctile:hover, .ctile:focus-visible { border-color: rgba(255, 255, 255, .5); transform: translateY(-6px); }
+.cimg { display: block; aspect-ratio: 16 / 10; overflow: hidden; background: #111; border-bottom: 1px solid var(--line); }
+.cimg img { display: block; width: 100%; height: auto; }
+.cname { display: block; padding: 20px 24px 0; font-size: 1.25rem; font-weight: 500; letter-spacing: -.03em; line-height: 1.25; }
+.ccount { display: block; padding: 4px 24px 22px; color: var(--muted); font-size: .9rem; font-weight: 600; }
+.subpage main { padding-top: 140px; }
+.sgms { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: clamp(40px, 6vw, 72px); }
+.sgm { padding: 10px 20px; border: 1px solid var(--line); border-radius: 999px; font-size: .92rem; font-weight: 600; text-decoration: none; transition: background .3s, color .3s, border-color .3s; }
+.sgm:hover, .sgm:focus-visible { background: #fff; color: #000; border-color: #fff; }
+.psec { margin-bottom: clamp(56px, 8vw, 96px); }
+.psec-h { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 28px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.psec-h h2 { font-size: clamp(1.6rem, 3.4vw, 2.4rem); }
+.cnt { color: var(--muted); font-size: .9rem; font-weight: 600; white-space: nowrap; }
+.pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 20px; }
+.pgrid .card { width: auto; }
+.pcta { margin: 0 0 clamp(56px, 8vw, 96px); }
+.subpage h1 em { font-style: normal; padding-right: .08em; }

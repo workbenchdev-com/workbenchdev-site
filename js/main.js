@@ -97,52 +97,6 @@
     });
   }
 
-  /* ---------- Exemplos de projetos ---------- */
-  var PROJ = [
-    { s: 'Açougue gourmet · Passo Fundo', t: 'Machado Casa de Carnes', d: 'Cortes, preços do dia e encomenda pelo WhatsApp', u: 'https://machado-casa-de-carnes.vercel.app', k: 'site', a: '#ffb37d', b: '#f3ff7d', v: 'Sites' },
-    { s: 'Açougue · Passo Fundo', t: 'Boutique da Carne', d: 'Kits de churrasco, calculadora e encomenda pelo WhatsApp', u: 'https://boutique-da-carne.vercel.app', k: 'site', a: '#74f787', b: '#ffb37d', v: 'Sites' },
-    { s: 'Pet shop e agropecuária · Passo Fundo', t: 'Certagro Pet Shop', d: 'Serviços, veterinária e tele-entrega pelo WhatsApp', u: 'https://certagro.vercel.app', k: 'site', a: '#7dd3ff', b: '#74f787', v: 'Sites' },
-    { s: 'Clínica odontológica · Brasília/DF', t: 'Lac-Vitae Odontologia', d: 'Tratamentos e agendamento de avaliação pelo WhatsApp', u: 'https://lac-vitae.vercel.app', k: 'site', a: '#c7a6ff', b: '#f3ff7d', v: 'Sites' },
-    { s: 'Oficina mecânica · Biguaçu/SC', t: 'Mecânica Davi', d: 'Serviços, retífica e orçamento pelo WhatsApp', u: 'https://mecanica-davi.vercel.app', k: 'site', a: '#7dd3ff', b: '#ffb37d', v: 'Sites' },
-    { s: 'Restaurante', t: 'Reservas online e cardápio', k: 'landing', a: '#74f787', b: '#f3ff7d', v: 'Landing pages' },
-    { s: 'Clínica', t: 'Site com agendamento de consultas', k: 'site', a: '#7dd3ff', b: '#74f787', v: 'Sites' },
-    { s: 'Loja de roupas', t: 'Vitrine com pedido pelo WhatsApp', k: 'site', a: '#ffb37d', b: '#f3ff7d', v: 'Sites' },
-    { s: 'Construtora', t: 'Página de lançamento de empreendimento', k: 'landing', a: '#c7a6ff', b: '#7dd3ff', v: 'Landing pages' },
-    { s: 'Empresa de serviços', t: 'Painel de pedidos e clientes', k: 'app', a: '#74f787', b: '#7dd3ff', v: 'Web apps' },
-    { s: 'Academia', t: 'Área do aluno com login', k: 'app', a: '#f3ff7d', b: '#ffb37d', v: 'Web apps' }
-  ];
-  var bars = function (h) { return h.map(function (x) { return '<i style="height:' + x + '%"></i>'; }).join(''); };
-  var VIZ = {
-    site: '<div class="wbar"><i></i><i></i><i></i></div><div class="wbody"><div class="row2"><div><span class="bx bt" style="width:90%"></span><span class="bx bt" style="width:62%"></span><span class="bx" style="width:80%"></span><span class="bx bg" style="width:44%;height:12px"></span></div><div class="imgx"></div></div><div class="tls"><i></i><i></i><i></i></div></div>',
-    landing: '<div class="wbar"><i></i><i></i><i></i></div><div class="wbody center"><span class="bx bt" style="width:74%"></span><span class="bx bt" style="width:48%"></span><span class="bx" style="width:66%"></span><span class="pillx"></span><div class="tls" style="width:100%"><i></i><i></i><i></i></div></div>',
-    app: '<div class="wbar"><i></i><i></i><i></i></div><div class="wbody"><div class="appx"><div class="sd"><i></i><i></i><i></i><i></i></div><div class="mn"><span class="bx bt" style="width:50%"></span><div class="kpi"><i></i><i></i><i></i></div><div class="chartx">' + bars([40, 62, 48, 85, 66, 92]) + '</div></div></div></div>'
-  };
-  var rail = $('#rail');
-  rail.innerHTML = PROJ.map(function (p) {
-    var st = ' style="--a:' + p.a + ';--b:' + p.b + '"';
-    if (!p.u) return '<article class="card"' + st + '><div class="viz"><div class="win">' + VIZ[p.k] + '</div></div><div class="cinfo"><small>' + p.s + '</small><h3>' + p.t + '</h3><span class="svc">' + p.v + '</span><span class="svc dim">Conceito</span></div></article>';
-    var host = p.u.replace('https://', '');
-    var win = '<div class="wbar"><i></i><i></i><i></i><span class="wurl">' + host + '</span><span class="live">No ar</span></div><div class="shot"><img src="img/projetos/' + host.split('.')[0] + '.webp" alt="Página inicial do site ' + p.t + '" width="1280" height="1600" loading="lazy" decoding="async" draggable="false"></div>';
-    return '<a class="card real" href="' + p.u + '" target="_blank" rel="noopener" draggable="false" aria-label="' + p.t + ' (abre o site em nova aba)"' + st + '><div class="viz"><div class="win wshot">' + win + '</div></div><div class="cinfo"><small>' + p.s + '</small><h3>' + p.t + '</h3><p>' + p.d + '</p><span class="svc">' + p.v + '</span><span class="svc go">Ver site <svg class="ic" aria-hidden="true"><use href="#ar"/></svg></span></div></a>';
-  }).join('');
-  var railBar = $('#railBar');
-  function railProg() { var m = rail.scrollWidth - rail.clientWidth; railBar.style.transform = 'scaleX(' + (0.15 + 0.85 * (m > 0 ? rail.scrollLeft / m : 0)) + ')'; }
-  rail.addEventListener('scroll', railProg, { passive: true });
-  function step(d) { var c = $('.card', rail); rail.scrollBy({ left: d * (c.offsetWidth + 20), behavior: reduce ? 'auto' : 'smooth' }); }
-  $('#prev').addEventListener('click', function () { step(-1); });
-  $('#next').addEventListener('click', function () { step(1); });
-  (function () {
-    var down = false, sx = 0, sl = 0, moved = 0;
-    rail.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') return; down = true; sx = e.clientX; sl = rail.scrollLeft; moved = 0; });
-    window.addEventListener('pointermove', function (e) {
-      if (!down) return;
-      var dx = e.clientX - sx; moved = Math.max(moved, Math.abs(dx));
-      if (moved > 4) { rail.classList.add('drag'); rail.scrollLeft = sl - dx; }
-    });
-    window.addEventListener('pointerup', function () { if (!down) return; down = false; rail.classList.remove('drag'); });
-    rail.addEventListener('click', function (e) { if (moved > 4) { e.preventDefault(); moved = 0; } }, true);
-  })();
-
   /* ---------- Perguntas ---------- */
   $$('.q').forEach(function (q) {
     q.addEventListener('click', function () {
@@ -192,7 +146,7 @@
     }
     requestAnimationFrame(loop);
   }
-  function onResize() { fillMq(); fixGrad(); railProg(); }
+  function onResize() { fillMq(); fixGrad(); }
   window.addEventListener('resize', onResize);
   onResize();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(onResize);
